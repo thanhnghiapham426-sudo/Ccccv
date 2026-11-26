@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b2b">
+  <meta name="description" content="Website giới thiệu cá nhân của Thanh Nghĩa.">
+  <title>THANHNGHIA | Personal Website</title>
+  <style>
+    :root {
+      --bg: #061522;
+      --panel: rgba(12, 39, 57, .72);
+      --ice: #a8edff;
+      --cyan: #54d9f5;
+      --muted: #a9c5d2;
+      --line: rgba(128, 224, 255, .2);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #eafaff;
+      background:
+        radial-gradient(ellipse at 15% 5%, rgba(42, 180, 224, .18), transparent 38%),
+        radial-gradient(ellipse at 90% 35%, rgba(76, 137, 255, .13), transparent 34%),
+        linear-gradient(145deg, #04111d, var(--bg) 55%, #091d31);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .18;
+      background-image: linear-gradient(rgba(168,237,255,.08) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(168,237,255,.08) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; position: relative; }
+    header { padding: 24px 0; }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .brand { font-weight: 900; letter-spacing: .16em; color: var(--ice); }
+    .navlinks { display: flex; gap: 24px; color: var(--muted); font-size: 14px; }
+    .navlinks a:hover { color: var(--ice); }
+    .hero { min-height: 610px; display: grid; place-items: center; text-align: center; padding: 70px 0 90px; }
+    .avatar {
+      width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 25px;
+      display: grid; place-items: center; font-size: 38px; font-weight: 900;
+      color: #062033; background: linear-gradient(135deg, #e0fbff, #59d8f4 60%, #7caeff);
+      box-shadow: 0 0 28px rgba(84,217,245,.45), 0 0 80px rgba(84,217,245,.16);
+      border: 3px solid rgba(220,250,255,.8);
+    }
+    .eyebrow { color: var(--cyan); letter-spacing: .22em; font-size: 12px; font-weight: 800; text-transform: uppercase; }
+    h1 { font-size: clamp(42px, 8vw, 82px); line-height: 1.02; letter-spacing: -.055em; margin: 15px 0; }
+    h1 span { color: var(--ice); text-shadow: 0 0 30px rgba(84,217,245,.32); }
+    .intro { max-width: 610px; margin: 0 auto; color: var(--muted); line-height: 1.8; font-size: 16px; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { padding: 13px 21px; border-radius: 999px; font-weight: 750; font-size: 14px; border: 1px solid var(--line); transition: .2s; }
+    .btn.primary { color: #052033; background: linear-gradient(110deg, #c8f5ff, #58d8f4); border: 0; box-shadow: 0 8px 30px rgba(84,217,245,.2); }
+    .btn:hover { transform: translateY(-3px); filter: brightness(1.08); }
+    section { padding: 44px 0; }
+    .section-title { font-size: clamp(26px, 4vw, 38px); margin: 8px 0 24px; letter-spacing: -.03em; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      padding: 24px; border: 1px solid var(--line); border-radius: 20px;
+      background: var(--panel); backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px rgba(255,255,255,.04);
+    }
+    .card .symbol { font-size: 25px; margin-bottom: 15px; }
+    .card h3 { margin-bottom: 9px; color: var(--ice); }
+    .card p { color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .about { display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px; }
+    .taglist { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .tag { color: var(--ice); background: rgba(84,217,245,.09); border: 1px solid var(--line); padding: 8px 12px; border-radius: 999px; font-size: 12px; }
+    .contact { text-align: center; padding: 34px; }
+    .contact p { color: var(--muted); line-height: 1.8; margin: 10px auto 20px; max-width: 540px; }
+    footer { color: #789aaa; text-align: center; padding: 35px 0 45px; font-size: 12px; }
+    @media (max-width: 720px) {
+      .navlinks { gap: 12px; font-size: 12px; }
+      .grid, .about { grid-template-columns: 1fr; }
+      .hero { min-height: 560px; padding: 55px 0 65px; }
+      .intro { font-size: 14px; }
+      .card { padding: 21px; }
+    }
+    @media (max-width: 390px) {
+      .wrap { width: min(100% - 28px, 1080px); }
+      .navlinks { gap: 9px; }
+      .brand { letter-spacing: .1em; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav>
+      <a class="brand" href="#home">THANHNGHIA</a>
+      <div class="navlinks">
+        <a href="#about">Giới thiệu</a>
+        <a href="#skills">Sở thích</a>
+        <a href="#contact">Liên hệ</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div>
+        <div class="avatar">TN</div>
+        <div class="eyebrow">Welcome to my personal space</div>
+        <h1>Xin chào, mình là<br><span>Thanh Nghĩa</span></h1>
+        <p class="intro">Chào mừng bạn đến với website cá nhân của mình. Đây là nơi mình chia sẻ đôi chút về bản thân, sở thích và những điều mình quan tâm.</p>
+        <div class="actions">
+          <a class="btn primary" href="#about">Khám phá thêm ↓</a>
+          <a class="btn" href="#contact">Kết nối với mình</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="about">
+      <div class="eyebrow">A little about me</div>
+      <h2 class="section-title">Giới thiệu</h2>
+      <div class="about">
+        <article class="card">
+          <h3>Xin chào! 👋</h3>
+          <p>Mình là Thanh Nghĩa. Mình yêu thích khám phá những điều mới, học hỏi kỹ năng và sáng tạo các ý tưởng thú vị. Website này được tạo để giới thiệu về mình theo phong cách riêng.</p>
+        </article>
+        <article class="card">
+          <h3>Thông tin cá nhân</h3>
+          <p><strong>Tên:</strong> Thanh Nghĩa</p>
+          <p><strong>Website:</strong> thanhnghia</p>
+          <p><strong>Phong cách:</strong> Ice blue / Minimal</p>
+          <p><strong>Trạng thái:</strong> Luôn học hỏi mỗi ngày ✦</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="skills">
+      <div class="eyebrow">Things I enjoy</div>
+      <h2 class="section-title">Sở thích & quan tâm</h2>
+      <div class="grid">
+        <article class="card"><div class="symbol">💻</div><h3>Công nghệ</h3><p>Khám phá website, ứng dụng và những công nghệ thú vị.</p></article>
+        <article class="card"><div class="symbol">🎮</div><h3>Giải trí</h3><p>Thư giãn với game, âm nhạc và những hoạt động yêu thích.</p></article>
+        <article class="card"><div class="symbol">✨</div><h3>Sáng tạo</h3><p>Thử nghiệm ý tưởng mới và tạo ra những sản phẩm mang dấu ấn riêng.</p></article>
+      </div>
+      <div class="taglist">
+        <span class="tag">Learning</span><span class="tag">Technology</span><span class="tag">Creativity</span><span class="tag">Personal Growth</span>
+      </div>
+    </section>
+
+    <section class="wrap" id="contact">
+      <div class="card contact">
+        <div class="eyebrow">Get in touch</div>
+        <h2 class="section-title">Kết nối với mình</h2>
+        <p>Cảm ơn bạn đã ghé thăm website. Bạn có thể thêm liên kết mạng xã hội hoặc email của mình vào nút bên dưới.</p>
+        <a class="btn primary" href="mailto:hello@example.com">Gửi email cho mình</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">© <span id="year"></span> THANHNGHIA. Made with care.</footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
